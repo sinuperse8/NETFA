@@ -1,6 +1,6 @@
 # NETFA — Not Enough Tools for Android
 
-NETFA is a modular Android utility toolbox. Phase 1 establishes the app shell, guided onboarding, AMOLED-first theme, persistent preferences, optional blur controls, animation settings, and an internal plugin foundation.
+NETFA is a modular Android utility toolbox. It uses an AMOLED-first interface with separate Home, Tools, Display, Access and Settings tabs.
 
 ## Target
 - Primary device: Samsung Galaxy A26 5G (SM-A266B)
@@ -11,14 +11,26 @@ NETFA is a modular Android utility toolbox. Phase 1 establishes the app shell, g
 ## Build
 Open this repository in Android Studio with Android SDK 36 installed, allow Gradle sync, then run the `app` configuration.
 
-## Phase 1
+## Current features
 - Guided first-launch welcome and accent selection
-- Pure black AMOLED theme
-- Persistent settings using Preferences DataStore
+- Pure black AMOLED theme and custom NETFA artwork
+- Bottom navigation with Home, Tools, Display, Access and Settings tabs
+- Device information cards
+- Flashlight control (requests camera permission when needed)
+- Shortcuts to Android Wi-Fi, Bluetooth, sound, battery, display, wallpaper and app settings
+- In-app AOD-style clock preview with a black screen and keep-screen-awake behavior
+- Permission status and shortcuts for notification, overlay and app permissions
+- Shizuku app detection and launch/setup shortcut
+- Persistent preferences using Preferences DataStore
 - Blur disabled by default; strength slider appears only while enabled
-- Animation toggle wired to onboarding transition
-- Internal plugin interface and registry
+- Animation and haptic preference controls
 - GitHub Actions debug APK build
+
+## Permissions and elevated access
+NETFA requests camera permission only when the flashlight is used and notification permission only on Android versions that require it. Overlay permission is optional and is opened through Android Settings. Shizuku currently has a detection/setup entry point; privileged Shizuku binder operations and root commands are not implemented yet. NETFA never silently grants elevated access.
+
+## Current limitations
+The AOD-style clock is an in-app demo, not a true lock-screen or hardware low-power Always-on Display replacement. It keeps the screen awake and can use more battery. The blur control currently affects a decorative accent glow, not a true backdrop/scroll blur. The plugin API is internal only; arbitrary external code loading is not implemented. Device monitoring, widgets, full Shizuku integration and root support are future work.
 
 ## Performance principles
 - No continuous polling in the UI shell
@@ -26,8 +38,3 @@ Open this repository in Android Studio with Android SDK 36 installed, allow Grad
 - Use lazy lists and stable state
 - Keep blur off by default and restrict it to decorative surfaces
 - Avoid expensive full-screen effects and unnecessary recompositions
-
-## Current limitations
-The blur control currently affects a decorative accent glow, not a true backdrop/scroll blur. This is deliberate until a suitable implementation can be benchmarked on the A26. The plugin API is internal only; arbitrary external code loading is not implemented. Shizuku, root, widgets and device monitoring arrive in later phases.
-
-This is an initial source scaffold. CI must pass before treating a build as verified.
