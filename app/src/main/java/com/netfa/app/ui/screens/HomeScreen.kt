@@ -21,6 +21,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -126,7 +127,7 @@ fun HomeScreen(settings: NetfaSettings, viewModel: NetfaViewModel) {
     ) { padding ->
         AnimatedContent(targetState = selectedTab, label = "main-tabs") { tab ->
             when (NetfaTab.entries[tab]) {
-                NetfaTab.HOME -> HomeTab(settings, viewModel, padding)
+                NetfaTab.HOME -> HomeTab(settings, viewModel, padding) { selectedTab = it }
                 NetfaTab.TOOLS -> ToolsTab(padding)
                 NetfaTab.DISPLAY -> DisplayTab(padding, onStartAod = { showAod = true })
                 NetfaTab.ACCESS -> AccessTab(padding)
@@ -137,7 +138,7 @@ fun HomeScreen(settings: NetfaSettings, viewModel: NetfaViewModel) {
 }
 
 @Composable
-private fun Page(modifier: Modifier = Modifier, content: @Composable Column.() -> Unit) {
+private fun Page(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 28.dp),
@@ -146,7 +147,7 @@ private fun Page(modifier: Modifier = Modifier, content: @Composable Column.() -
 }
 
 @Composable
-private fun HomeTab(settings: NetfaSettings, viewModel: NetfaViewModel, padding: androidx.compose.foundation.layout.PaddingValues) {
+private fun HomeTab(settings: NetfaSettings, viewModel: NetfaViewModel, padding: androidx.compose.foundation.layout.PaddingValues, onNavigate: (Int) -> Unit) {
     Page(Modifier.padding(padding)) {
         Text("CONTROL CENTRE", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         Text("Your Android toolbox.", style = MaterialTheme.typography.headlineMedium)
@@ -159,9 +160,9 @@ private fun HomeTab(settings: NetfaSettings, viewModel: NetfaViewModel, padding:
         }
         Text("QUICK ACTIONS", style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            QuickAction("Display", Icons.Default.DisplaySettings, Modifier.weight(1f)) { }
-            QuickAction("Tools", Icons.Default.Bolt, Modifier.weight(1f)) { }
-            QuickAction("Access", Icons.Default.Security, Modifier.weight(1f)) { }
+            QuickAction("Display", Icons.Default.DisplaySettings, Modifier.weight(1f)) { onNavigate(2) }
+            QuickAction("Tools", Icons.Default.Bolt, Modifier.weight(1f)) { onNavigate(1) }
+            QuickAction("Access", Icons.Default.Security, Modifier.weight(1f)) { onNavigate(3) }
         }
         Text("DEVICE SNAPSHOT", style = MaterialTheme.typography.titleMedium)
         InfoCard("Android version", "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
@@ -257,7 +258,7 @@ private fun AccessTab(padding: androidx.compose.foundation.layout.PaddingValues)
         ToolCard("Open Shizuku", "Start the Shizuku service and authorize NETFA when prompted.", Icons.Default.Security) {
             val launch = context.packageManager.getLaunchIntentForPackage("moe.shizuku.privileged.api")
             if (launch != null) context.startActivity(launch)
-            else openSettings(context, Settings.ACTION_VIEW, "https://shizuku.rikka.app/")
+            else openSettings(context, Intent.ACTION_VIEW, "https://shizuku.rikka.app/")
         }
         InfoCard("Safety note", "NETFA does not silently gain elevated access. Shizuku actions will require an explicit authorization step. Root support is not enabled yet.")
         Text("Overlay permission is optional. Only grant it if a future floating tool needs it.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
