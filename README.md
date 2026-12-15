@@ -29,8 +29,13 @@ Open this repository in Android Studio with Android SDK 36 installed, allow Grad
 ## Permissions and elevated access
 NETFA requests camera permission only when the flashlight is used and notification permission only on Android versions that require it. Overlay permission is optional and is opened through Android Settings. Shizuku currently has a detection/setup entry point; privileged Shizuku binder operations and root commands are not implemented yet. NETFA never silently grants elevated access.
 
+## AOD overlay compatibility experiment
+The `experiment/aod-accessibility-probe` branch adds an opt-in AccessibilityService probe. Enable **NETFA AOD test** in Android Accessibility settings, then lock the device with Samsung AOD enabled. The service attempts to place a transparent clock overlay when it receives `ACTION_SCREEN_OFF`, removes it when the screen wakes, and shifts its position periodically to reduce burn-in risk.
+
+This is strictly a compatibility experiment. Android/Samsung may suppress accessibility overlays while the display is in Doze or hardware AOD, so a successful `addView` call does not prove that pixels are actually rendered on the always-on display. The service does not keep the screen awake, read window content, or request notification access. Disable the accessibility service to stop the experiment.
+
 ## Current limitations
-The AOD-style clock is an in-app demo, not a true lock-screen or hardware low-power Always-on Display replacement. It keeps the screen awake and can use more battery. The blur control currently affects a decorative accent glow, not a true backdrop/scroll blur. The plugin API is internal only; arbitrary external code loading is not implemented. Device monitoring, widgets, full Shizuku integration and root support are future work.
+The original AOD-style clock is an in-app demo, not a true lock-screen or hardware low-power Always-on Display replacement. It keeps the screen awake and can use more battery. The blur control currently affects a decorative accent glow, not a true backdrop/scroll blur. The plugin API is internal only; arbitrary external code loading is not implemented. Device monitoring, widgets, full Shizuku integration and root support are future work.
 
 ## Performance principles
 - No continuous polling in the UI shell
