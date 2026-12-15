@@ -225,7 +225,11 @@ private fun DisplayTab(padding: androidx.compose.foundation.layout.PaddingValues
     Page(Modifier.padding(padding)) {
         PageHeading("DISPLAY LAB", "Display tools and experiments.")
         ToolCard("Always-on display", "Run a minimal clock screen while NETFA stays open.", Icons.Default.Lock, onStartAod)
-        InfoCard("Compatibility", "This is an in-app AOD-style screen, not a replacement for Samsung's hardware/lock-screen AOD. It keeps the display awake and uses a black background, so it may use more battery.")
+        ToolCard("AOD overlay compatibility test", "Enable the experimental accessibility overlay, then lock the phone to test Samsung AOD behaviour.", Icons.Default.DisplaySettings) {
+            openSettings(context, Settings.ACTION_ACCESSIBILITY_SETTINGS)
+        }
+        InfoCard("Experimental test", "In Accessibility settings, enable NETFA AOD test. Then return here, lock the phone, and check whether the NETFA clock appears over Samsung's always-on display. The service removes its overlay when the screen wakes.")
+        InfoCard("Compatibility", "This is an experiment, not a guaranteed replacement for Samsung's hardware/lock-screen AOD. Android may suspend app overlays during Doze, and the test does not keep the screen awake.")
         ToolCard("Display settings", "Brightness, screen timeout and refresh options.", Icons.Default.DisplaySettings) { openSettings(context, Settings.ACTION_DISPLAY_SETTINGS) }
         ToolCard("Screen timeout", "Open Android display settings to change screen timeout.", Icons.Default.Tune) { openSettings(context, Settings.ACTION_DISPLAY_SETTINGS) }
         ToolCard("Wallpaper settings", "Open your device wallpaper picker.", Icons.Default.Palette) { openSettings(context, "android.settings.WALLPAPER_SETTINGS") }
