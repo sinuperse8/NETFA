@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aod_accessibility_description">Experimental NETFA AOD overlay compatibility test. It observes screen on/off events and displays a minimal test clock overlay. It does not read screen content.</string>
+</resources>
