@@ -45,8 +45,14 @@ class AodOverlayProbeService : AccessibilityService() {
                     Log.i(TAG, "SCREEN_OFF received; scheduling overlay attempt")
                     handler.postDelayed({ showProbe() }, 500L)
                 }
-                Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> {
-                    Log.i(TAG, "Screen waking; removing probe overlay")
+                Intent.ACTION_SCREEN_ON -> {
+                    // Samsung may briefly wake the display during charger removal.
+                    // Keep the overlay through that transient wake; remove it only
+                    // once Android reports that the user has actually unlocked.
+                    Log.i(TAG, "Screen waking; keeping probe overlay until user unlocks")
+                }
+                Intent.ACTION_USER_PRESENT -> {
+                    Log.i(TAG, "User unlocked; removing probe overlay")
                     removeProbe()
                 }
             }
